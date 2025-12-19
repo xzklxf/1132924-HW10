@@ -1,0 +1,298 @@
+:root {
+    /* Cyberpunk Color Palette */
+    --bg-dark: #050a0f;
+    --bg-panel: rgba(16, 24, 35, 0.85);
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff00ff;
+    --neon-purple: #bc13fe;
+    --grid-line: rgba(0, 243, 255, 0.15);
+    
+    --board-bg: #0a0f18;
+    --board-border-glow: var(--neon-cyan);
+    
+    --piece-size: 75%;
+    /* 字體設定 */
+    --main-font: 'Orbitron', 'Segoe UI', sans-serif;
+    --digital-font: 'Share Tech Mono', monospace;
+}
+
+body {
+    font-family: var(--main-font);
+    /* 背景網格 */
+    background-color: var(--bg-dark);
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center center;
+    color: var(--neon-cyan);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 標題樣式 */
+h1.cyber-glitch {
+    color: #fff;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    text-shadow: 
+        2px 2px 0px var(--neon-purple), 
+        -2px -2px 0px var(--neon-cyan),
+        0 0 15px var(--neon-cyan);
+    margin-bottom: 30px;
+    position: relative;
+    text-align: center;
+}
+
+.main-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* 控制面板 */
+.controls-panel {
+    background: var(--bg-panel);
+    padding: 25px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.3), inset 0 0 20px rgba(0, 243, 255, 0.1);
+    backdrop-filter: blur(5px);
+    min-width: 280px;
+}
+
+.panel-header {
+    font-family: var(--digital-font);
+    color: var(--neon-pink);
+    border-bottom: 1px solid var(--neon-purple);
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.control-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    color: var(--neon-cyan);
+}
+
+select, .cyber-button {
+    width: 100%;
+    padding: 10px 15px;
+    font-family: var(--digital-font);
+    font-size: 16px;
+    background-color: rgba(0,0,0,0.5);
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    outline: none;
+}
+
+select:hover, select:focus {
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+.cyber-button {
+    background: linear-gradient(45deg, transparent 5%, var(--neon-purple) 5%);
+    border: none;
+    color: #fff;
+    letter-spacing: 2px;
+    box-shadow: 2px 2px 0 var(--neon-cyan);
+    margin-top: 20px;
+}
+
+.cyber-button:hover {
+    background: linear-gradient(45deg, transparent 5%, var(--neon-cyan) 5%);
+    box-shadow: -2px 2px 0 var(--neon-purple), 0 0 20px var(--neon-cyan);
+    text-shadow: 0 0 5px #fff;
+}
+
+/* 計分板 */
+.scoreboard {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.score-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    border-left: 3px solid;
+}
+
+.player-box { border-color: #aaa; } /* 改為銀灰色 */
+.ai-box { border-color: #fff; }
+
+.score-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(255,255,255,0.5);
+    border: 1px solid #666;
+}
+
+/* 計分板上的顏色指示：純黑與純白 */
+.black-node { 
+    background: black; 
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.3); /* 微微反光讓黑色可見 */
+}
+.white-node { 
+    background: white; 
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+.score-text {
+    font-size: 0.9em;
+    flex-grow: 1;
+    color: #ddd;
+}
+
+.digital-readout {
+    font-family: var(--digital-font);
+    font-size: 1.6em;
+    float: right;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.status-readout {
+    margin-top: 20px;
+    font-family: var(--digital-font);
+    font-size: 1em;
+    color: #fff;
+    text-align: center;
+    height: auto;
+    min-height: 30px;
+    padding: 5px;
+    border-top: 1px dashed var(--grid-line);
+    padding-top: 15px;
+    text-shadow: 0 0 5px var(--neon-cyan);
+    white-space: pre-wrap;
+}
+
+/* 棋盤 */
+.board-container {
+    padding: 10px;
+    border: 2px solid var(--board-border-glow);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.4), inset 0 0 20px rgba(0,0,0,0.5);
+    background: #000;
+    border-radius: 8px;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(8, 60px);
+    grid-template-rows: repeat(8, 60px);
+    background-color: var(--board-bg);
+    border: 3px solid #000;
+    position: relative;
+    /* 棋盤背景電路紋理 */
+    background-image: 
+        repeating-linear-gradient(45deg, rgba(0, 243, 255, 0.05) 0px, rgba(0, 243, 255, 0.05) 1px, transparent 1px, transparent 10px),
+        repeating-linear-gradient(-45deg, rgba(188, 19, 254, 0.05) 0px, rgba(188, 19, 254, 0.05) 1px, transparent 1px, transparent 10px);
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cell:hover {
+    background-color: rgba(0, 243, 255, 0.1);
+    border-color: var(--neon-cyan);
+}
+
+/* 合法步數提示：粉色準心 */
+.cell.valid-move::after {
+    content: '';
+    width: 30%;
+    height: 30%;
+    background-color: transparent;
+    border: 2px solid var(--neon-pink);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-pink), inset 0 0 5px var(--neon-pink);
+    animation: pulse 1.5s infinite;
+}
+
+.cell.valid-move:hover::after {
+    background-color: rgba(255, 0, 255, 0.3);
+    width: 40%;
+    height: 40%;
+}
+
+/* ----- 棋子核心樣式 (修改重點) ----- */
+.piece {
+    width: var(--piece-size);
+    height: var(--piece-size);
+    border-radius: 50%;
+    transition: transform 0.4s ease-in-out, background-color 0.2s;
+    position: absolute;
+    backface-visibility: hidden;
+}
+
+/* 黑棋：使用深灰色到純黑的漸層，並加上白色微光邊緣以免融入背景 */
+.piece.black {
+    background: radial-gradient(circle at 35% 35%, #555, #000);
+    box-shadow: 
+        2px 2px 5px rgba(0,0,0,0.8), /* 陰影 */
+        0 0 5px rgba(255, 255, 255, 0.2); /* 微微的白光暈，確保在黑底看得到 */
+    border: 1px solid #444;
+}
+
+/* 白棋：使用純白到灰色的漸層，加上強烈白光暈 */
+.piece.white {
+    background: radial-gradient(circle at 30% 30%, #fff, #bbb);
+    box-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.6), /* 發光感 */
+        inset 0 0 5px rgba(0,0,0,0.2);
+    border: 1px solid #fff;
+}
+
+.piece.flipping {
+    transform: rotateY(90deg);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+    .controls-panel {
+        width: 100%;
+        max-width: 500px;
+    }
+}

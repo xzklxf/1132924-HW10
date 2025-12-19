@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1132924-OTHELLO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <h1 class="cyber-glitch" data-text="1132924- OTHELLO">OTHELLO</h1>
+
+    <div class="main-container">
+        <div class="controls-panel">
+            <div class="panel-header">SYSTEM CONTROL</div>
+            <div class="control-group">
+                <label for="difficulty">AI LEVEL_</label>
+                <select id="difficulty">
+                    <option value="basic">BASIC (Random)</option>
+                    <option value="advanced">ADVANCED (Weighted)</option>
+                </select>
+            </div>
+            
+            <div class="panel-header">DATA FEED</div>
+            <div class="scoreboard">
+                <div class="score-box player-box">
+                    <div class="score-indicator black-node"></div>
+                    <div class="score-text">
+                        PLAYER (BLACK) <span class="digital-readout" id="score-black">2</span>
+                    </div>
+                </div>
+                <div class="score-box ai-box">
+                    <div class="score-indicator white-node"></div>
+                    <div class="score-text">
+                        AI UNIT (WHITE) <span class="digital-readout" id="score-white">2</span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="resetGame()" class="cyber-button">REBOOT SYSTEM</button>
+             <div id="status" class="status-readout">INITIALIZING... WAITING FOR INPUT</div>
+        </div>
+
+        <div class="board-container">
+             <div id="game-board"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
